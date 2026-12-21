@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progres proyek GAN Papandayan</title>
+<style>
+:root{--bg:#ffffff;--ink:#1b2430;--quiet:#5d6873;--line:#e2e6ea;--soft:#f3f5f7;--acc:#2b4a6f;--acc2:#b9c6d4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+code{font:13px/1.4 Consolas,"SFMono-Regular",Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{padding:30px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--quiet);margin:8px 0 0;max-width:760px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 26px;align-items:end;margin:22px 0 10px}
+.pct{font-size:clamp(64px,12vw,104px);line-height:.9;font-weight:700;color:var(--acc)}
+.pct small{font-size:.38em;color:var(--ink)}
+.counts{color:var(--quiet);font-size:15px}.counts b{color:var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:3px;margin-top:12px}
+.strip button{height:44px;border:0;border-radius:3px;background:var(--acc);cursor:pointer;padding:0}
+.strip button:hover,.strip button:focus-visible{background:var(--ink);outline:none}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 22px;margin:22px 0 6px}
+.ph b{display:block;font-size:14px;font-weight:600}
+.ph .bar{height:6px;background:var(--soft);border-radius:3px;margin:6px 0 3px;overflow:hidden}
+.ph .bar i{display:block;height:100%;background:var(--acc)}
+.ph small{color:var(--quiet);font-size:13px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin:28px 0 14px;border-bottom:1px solid var(--line)}
+nav button,.filters button{font:inherit;font-size:15px;border:0;background:none;color:var(--quiet);padding:10px 14px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.filters button{border:1px solid var(--line);border-radius:22px;padding:6px 14px;min-height:38px}
+.filters button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.group{margin:20px 0 4px;font-size:19px;font-weight:700}
+.task{border-top:1px solid var(--line)}
+.task.hl{background:#eef2f6}
+.row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:11px 4px;min-height:50px;cursor:pointer}
+.row:hover{background:var(--soft)}
+.row .id{font-weight:600;color:var(--quiet)}
+.pill{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--acc2);color:var(--ink);white-space:nowrap}
+.detail{padding:2px 4px 16px 56px;font-size:15px}
+.detail dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:5px 12px;margin:0}
+.detail dt{color:var(--quiet)}.detail dd{margin:0}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px 10px}
+.card h3{margin:0;font-size:19px}
+.card .n{color:var(--quiet);font-size:13px;margin:2px 0 8px}
+.card p{margin:0 0 10px;font-size:14.5px}
+.tk{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;font-size:14px;line-height:1.35;padding:8px 2px;cursor:pointer}
+.tk:hover{background:var(--soft)}.tk span:first-child{font-weight:600;color:var(--quiet)}
+.flow{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.flow li{position:relative;padding-right:22px}
+.flow .box{background:var(--soft);border-radius:10px;padding:12px;height:100%;font-size:13.5px;color:var(--quiet)}
+.flow .box b{display:block;color:var(--ink);font-size:15px}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:4px;top:12px;color:var(--acc);font-weight:700}
+.fig{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;padding:11px 4px;border-top:1px solid var(--line);align-items:start}
+.fig b{font-weight:600}.fig small{display:block;color:var(--quiet);font-size:13px}
+.day{margin:18px 0 6px;font-weight:700}
+.tl{display:grid;grid-template-columns:5.5em 3em minmax(0,1fr);gap:8px;padding:7px 4px;border-top:1px solid var(--line);font-size:14.5px;cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;color:inherit;font-family:inherit}
+.tl:hover{background:var(--soft)}.tl .w{color:var(--quiet)}.tl .i{font-weight:600}
+.folders{display:grid;grid-template-columns:12em minmax(0,1fr);gap:6px 14px;font-size:14.5px}
+.note{font-size:13.5px;color:var(--quiet)}
+footer{margin:40px 0 30px;font-size:13px;color:var(--quiet);border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:860px){.flow{grid-template-columns:1fr;gap:10px}.flow li{padding:0 0 16px}.flow li:not(:last-child)::after{content:"↓";right:auto;left:14px;top:auto;bottom:-4px}}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.strip button{height:32px}.detail{padding-left:4px}.detail dl,.folders{grid-template-columns:1fr}.detail dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Progres proyek GAN Papandayan</h1>
+<p class="sub">Penghapusan awan pada citra Sentinel-2 dengan Pix2Pix di kawasan Gunung Papandayan dan Garut, Jawa Barat. Semua langkah pengolahan data sudah selesai. Klik satu langkah untuk melihat alat, file hasil, dan bagian paper yang memakainya.</p>
+<div class="hero"><div class="pct" id="pct"></div><div class="counts" id="counts"></div></div>
+<div class="strip" id="strip"></div>
+<div class="phases" id="phases"></div>
+</header>
+<nav role="tablist">
+<button role="tab" id="tab-steps" aria-selected="true">Langkah</button>
+<button role="tab" id="tab-time" aria-selected="false">Linimasa</button>
+<button role="tab" id="tab-tools" aria-selected="false">Alat</button>
+<button role="tab" id="tab-figs" aria-selected="false">Gambar dan tabel</button>
+<button role="tab" id="tab-files" aria-selected="false">Folder Drive</button>
+</nav>
+<section id="v-steps"><div class="filters" id="filters"></div><div id="list"></div></section>
+<section id="v-time" hidden><p class="note">Urutan waktu selesainya tiap langkah (WIB). Klik untuk membuka detailnya.</p><div id="time"></div></section>
+<section id="v-tools" hidden><div class="tools" id="tools"></div><ol class="flow" id="flow"></ol></section>
+<section id="v-figs" hidden><p class="note">Semua gambar dan tabel sudah dibuat dan ada di folder <code>10_untuk_mentor</code>. Caption dan kalimat siap pakai ada di <code>naskah/paper_items.md</code> dan di PDF rekap.</p><div id="figs"></div></section>
+<section id="v-files" hidden>
+<p class="note">Isi folder Drive <code>GAN_Papandayan/</code>. Folder <code>10_untuk_mentor/</code> berisi salinan semua yang dibutuhkan untuk menulis paper.</p>
+<div class="folders" id="folders"></div>
+</section>
+<footer>Status per 21 Desember 2026. Halaman ini hanya untuk dibaca; isinya diperbarui setiap ada perubahan pada proyek.</footer>
+</div>
+<script>
+const PH={A:'Rancangan',B:'Citra dan masker awan',C:'Pasangan input-target',D:'Pelatihan',E:'Evaluasi',F:'Gambar dan bahan paper'};
+// [id, judul, alat, file hasil, bagian paper, waktu selesai (UTC)]
+const T=[
+['A1','Folder Drive, params.yaml, dan catatan keputusan','Google Drive, Colab','00_admin/params.yaml, 00_admin/decision_log.md','Methods, Table 4','2026-12-19T18:21Z'],
+['A2','Hubungkan Colab ke Earth Engine dan Drive','Colab, Earth Engine','03_notebooks/00_setup.ipynb, requirements.txt','Data and code availability','2026-12-19T18:56Z'],
+['A3','Wilayah studi 30,72 × 20,48 km, grid patch 2,56 km, dan blok 5,12 km','Earth Engine, Colab','01_aoi/aoi.geojson, 01_aoi/patch_grid.csv, 01_aoi/s2_clear_rgb.tif','Study area, Fig. 1','2026-12-19T18:56Z'],
+['A4','Zona stabil dan dinamis dari ESA WorldCover 2021','Earth Engine, Colab','01_aoi/patch_zones.csv','Study area, Fig. 1','2026-12-19T18:56Z'],
+['A5','Pembagian blok latih, validasi, dan uji (15/3/6) dan peta split','Colab','01_aoi/split_blocks.csv, 01_aoi/split_map.png','Data, Fig. 1','2026-12-19T19:43Z'],
+['B1','Inventaris citra Sentinel-2 per tanggal (2019 sampai 2025)','Earth Engine, Colab','02_gee/scene_metadata.csv','Data, Table 2, Fig. 5','2026-12-19T19:50Z'],
+['B2','Masker awan Cloud Score+ dan cek visual lima tanggal','Earth Engine, Colab','05_qc/cloudmask_check/','Methods, Fig. 4','2026-12-19T19:58Z'],
+['B3','Statistik awan per patch per tanggal','Earth Engine, Colab','02_gee/patch_date_stats.csv','Data, Table 2','2026-12-19T20:12Z'],
+['C1','Pilih pasangan input, target, dan referensi per zona','Colab','04_data/pairs_index.csv','Data, Methods','2026-12-19T20:13Z'],
+['C2','Sampel 3.000 pasangan berstrata (1.875/375/750)','Colab','04_data/pairs_selected.csv','Data, Table 3','2026-12-19T20:14Z'],
+['C3','Unduh patch input, target, masker, referensi, dan selisih hari','Earth Engine, Colab','04_data/patches/<split>/*.npz','Data','2026-12-19T20:58Z'],
+['C4','Kontrol kualitas patch: pergeseran, nilai kosong, batas blok','Colab','05_qc/qc_report.csv','Methods','2026-12-19T20:59Z'],
+['C5','Rekap jumlah data','Colab','09_tables/Table02_data.csv, 09_tables/Table03_pairs.csv','Data, Table 2, Table 3','2026-12-19T21:00Z'],
+['D1','Kode Pix2Pix 13 channel, varian M0 sampai M3, peta tepi Sobel, loss SAM','Colab','03_notebooks/02_train.ipynb','Methods, Table 4, Fig. 3','2026-12-19T21:08Z'],
+['D2','Uji bobot loss SAM pada data validasi','Colab','06_runs/lambda_sam/','Methods, Table 4','2026-12-19T23:30Z'],
+['D3','Latih ablasi M0, M1, M2, M3 (100 epoch)','Kaggle (GPU T4)','06_runs/M0/ sampai 06_runs/M3/, 03_notebooks/02b_train_kaggle.ipynb','Methods, Fig. 6','2026-12-20T06:00Z'],
+['D4','Latih pembanding U-Net L1 (100 epoch)','Kaggle (GPU T4)','06_runs/unet_l1/','Methods, Fig. 6','2026-12-20T06:00Z'],
+['D5','Konfirmasi bobot terbaik tiap model dari data validasi','Colab','06_runs/<model>/best.weights.h5, 06_runs/<model>/train_log.csv','Methods','2026-12-21T00:10Z'],
+['E1','Prediksi data uji untuk tujuh metode','Kaggle (GPU T4)','07_results/predictions/, 03_notebooks/03b_evaluate_kaggle.ipynb','Results, Fig. 7','2026-12-20T06:33Z'],
+['E2','Metrik MAE, RMSE, PSNR, SSIM, SAM, dan struktur tepi','Kaggle (GPU T4)','07_results/metrics_test.csv','Results, Table 5, Table 6, Table 8, Table 9, Fig. 8','2026-12-20T06:33Z'],
+['E3','Uji Wilcoxon per lokasi patch dengan koreksi Holm','Kaggle (GPU T4)','07_results/stats_test.csv','Results, Table 5, Table 8, Table 9','2026-12-20T06:33Z'],
+['E4','Error terhadap selisih hari input dan target, per zona','Kaggle (GPU T4)','07_results/error_vs_dt.csv','Results, Fig. 9','2026-12-20T06:33Z'],
+['E5','Rasio pita alterasi di blok uji Papandayan','Kaggle (GPU T4)','07_results/ratio_metrics.csv, 07_results/ratio_maps_2020-06-30.tif','Results, Table 7, Fig. 10, Fig. 11','2026-12-20T06:33Z'],
+['E6','Uji awan sintetis di zona stabil (uji tambahan)','Kaggle (GPU T4)','07_results/synthetic_test.csv, 07_results/stats_synthetic.csv, 03_notebooks/03c_synthetic_test_kaggle.ipynb','Results, Table 10','2026-12-21T01:55Z'],
+['F1','Gambar dan tabel final, teks bahasa Inggris','Colab','08_figures/, 09_tables/, 00_admin/paper_items.md','Semua bagian','2026-12-20T16:25Z'],
+['F2','Versi peta Fig. 1 dan Fig. 10 di RustGIS','RustGIS','10_untuk_mentor/gambar_rustgis/','Fig. 1, Fig. 10','2026-12-20T23:18Z'],
+['F3','Bahan narasi untuk mentor','Colab','00_admin/narasi_untuk_mentor.md','Methods, Discussion','2026-12-20T07:28Z'],
+['F4','Catatan metode, README, dan daftar paket','Colab','00_admin/methods_notes.md, README.md, requirements.txt','Methods, Data and code availability','2026-12-20T07:28Z']
+];
+const TOOLS=[
+['Google Earth Engine','Mengolah citra Sentinel-2, Cloud Score+, dan ESA WorldCover di server Google, dipanggil dari notebook Colab.'],
+['Colab','Menjalankan kode Python untuk menyiapkan data, membuat gambar dan tabel, dan menyusun rekap.'],
+['Kaggle (GPU T4)','Melatih lima model dan menjalankan ujian akhir di GPU. Data dan bobot dicek sama persis dengan salinan di Drive sebelum dipakai.'],
+['Google Drive','Menyimpan semua data, hasil, notebook, dan folder untuk mentor.'],
+['RustGIS','Menata versi peta Fig. 1 dan Fig. 10 dari file GeoTIFF dan GeoJSON yang sama.']
+];
+const FLOW=[['Earth Engine','olah citra'],['Colab','siapkan data'],['Kaggle','latih dan uji model'],['Google Drive','simpan hasil'],['Colab dan RustGIS','gambar, tabel, peta'],['Mentor','tulis paper']];
+const FIG=[
+['Fig. 1','Wilayah studi, blok, split, dan zona (versi matplotlib dan RustGIS)','A3 A4 A5 F2'],['Fig. 2','Diagram alur penelitian','A1'],['Fig. 3','Skema model dan varian ablasi','D1'],
+['Fig. 4','Cara pasangan input-target dibuat','B2 C1 C3'],['Fig. 5','Tanggal bersih per bulan','B1'],['Fig. 6','Kurva loss','D3 D4'],
+['Fig. 7','Contoh visual di Papandayan, semua metode','E1'],['Fig. 8','Metrik per kelas awan dan zona','E2'],['Fig. 9','Error terhadap selisih hari','E4'],
+['Fig. 10','Peta tiga rasio alterasi (versi matplotlib dan RustGIS)','E5 F2'],['Fig. 11','Scatter rasio hasil terhadap target','E5'],
+['Table 1','Pita Sentinel-2 yang dipakai','B1'],['Table 2','Ringkasan data','B1 B3 C2'],['Table 3','Jumlah pasangan per split, zona, dan kelas awan','C5'],
+['Table 4','Pengaturan pelatihan','D1 D2'],['Table 5','Metrik data uji dengan nilai p','E2 E3'],['Table 6','Metrik per pita','E2'],['Table 7','Kesesuaian rasio pita','E5'],
+['Table 8','Ablasi M0 sampai M3','E2 E3'],['Table 9','Struktur tepi dan ketajaman','E2 E3'],['Table 10','Uji awan sintetis','E6']
+];
+const FOLDERS=[['00_admin/','parameter, catatan keputusan, kalimat siap pakai, narasi'],['01_aoi/','wilayah studi, grid patch, zona, split'],['02_gee/','daftar citra dan statistik awan'],['03_notebooks/','semua notebook, berurutan dari 00 sampai 06'],['04_data/','daftar pasangan dan file patch'],['05_qc/','kontrol kualitas masker dan patch'],['06_runs/','bobot terbaik dan log latihan tiap model'],['07_results/','metrik, statistik, rasio, prediksi contoh'],['08_figures/','Fig. 1 sampai 11, PNG dan PDF'],['09_tables/','Table 1 sampai 10, CSV dan satu file Excel'],['10_untuk_mentor/','salinan untuk mentor dan PDF rekap'],['11_rustgis/','data peta untuk versi RustGIS']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const code=s=>s.split(', ').map(x=>'<code>'+esc(x)+'</code>').join(', ');
+const wib=(iso,o)=>new Date(iso).toLocaleString('id-ID',Object.assign({timeZone:'Asia/Jakarta'},o));
+const waktu=iso=>wib(iso,{day:'numeric',month:'short'})+', '+wib(iso,{hour:'2-digit',minute:'2-digit'})+' WIB';
+let view={tab:'steps',filter:'all',open:null};
+function render(){
+ $('pct').innerHTML='100<small>%</small>';
+ $('counts').innerHTML='<b>'+T.length+'</b> dari '+T.length+' langkah selesai, dari '+waktu(T[0][5])+' sampai '+waktu(T.reduce((a,t)=>t[5]>a?t[5]:a,''))+'.';
+ $('strip').innerHTML=T.map(t=>'<button data-go="'+t[0]+'" title="'+esc(t[0]+' · '+t[1])+'" aria-label="'+esc(t[0]+', '+t[1])+'"></button>').join('');
+ $('phases').innerHTML=Object.keys(PH).map(k=>{const n=T.filter(t=>t[0][0]===k).length;return '<div class="ph"><b>'+k+'. '+esc(PH[k])+'</b><div class="bar"><i style="width:100%"></i></div><small>'+n+' dari '+n+' selesai</small></div>'}).join('');
+ $('filters').innerHTML=[['all','Semua tahap'],...Object.keys(PH).map(k=>[k,k+'. '+PH[k]])].map(f=>'<button data-f="'+f[0]+'" aria-pressed="'+(view.filter===f[0])+'">'+esc(f[1])+'</button>').join('');
+ let h='';
+ Object.keys(PH).filter(k=>view.filter==='all'||view.filter===k).forEach(k=>{
+  h+='<div class="group">'+k+'. '+esc(PH[k])+'</div>';
+  T.filter(t=>t[0][0]===k).forEach(t=>{const o=view.open===t[0];
+   h+='<div class="task'+(o?' hl':'')+'" id="task-'+t[0]+'"><button class="row" data-o="'+t[0]+'" aria-expanded="'+o+'"><span class="id">'+t[0]+'</span><span>'+esc(t[1])+'</span><span class="pill">Selesai</span></button>';
+   if(o)h+='<div class="detail"><dl><dt>Alat</dt><dd>'+esc(t[2])+'</dd><dt>File hasil</dt><dd>'+code(t[3])+'</dd><dt>Masuk ke paper</dt><dd>'+esc(t[4])+'</dd><dt>Selesai</dt><dd>'+waktu(t[5])+'</dd></dl></div>';
+   h+='</div>'});
+ });
+ $('list').innerHTML=h;
+ const urut=[...T].sort((a,b)=>a[5]<b[5]?-1:1);let d='',tl='';
+ urut.forEach(t=>{const hari=wib(t[5],{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(hari!==d){d=hari;tl+='<div class="day">'+esc(hari)+'</div>'}
+  tl+='<button class="tl" data-go="'+t[0]+'"><span class="w">'+wib(t[5],{hour:'2-digit',minute:'2-digit'})+'</span><span class="i">'+t[0]+'</span><span>'+esc(t[1])+'</span></button>'});
+ $('time').innerHTML=tl;
+ $('tools').innerHTML=TOOLS.map(x=>{const s=T.filter(t=>t[2].split(', ').includes(x[0])||(x[0]==='Google Earth Engine'&&t[2].includes('Earth Engine'))||(x[0]==='Google Drive'&&t[2].includes('Google Drive')));
+  return '<div class="card"><h3>'+esc(x[0])+'</h3><div class="n">'+s.length+' langkah</div><p>'+esc(x[1])+'</p>'+s.map(t=>'<button class="tk" data-go="'+t[0]+'"><span>'+t[0]+'</span><span>'+esc(t[1])+'</span></button>').join('')+'</div>'}).join('');
+ $('flow').innerHTML=FLOW.map(f=>'<li><div class="box"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div></li>').join('');
+ $('figs').innerHTML=FIG.map(f=>'<div class="fig"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'<small>Dari langkah '+esc(f[2].split(' ').join(', '))+'</small></span><span class="pill">Siap</span></div>').join('');
+ $('folders').innerHTML=FOLDERS.map(f=>'<code>'+esc(f[0])+'</code><span>'+esc(f[1])+'</span>').join('');
+ ['steps','time','tools','figs','files'].forEach(v=>{$('v-'+v).hidden=view.tab!==v;$('tab-'+v).setAttribute('aria-selected',view.tab===v)});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){view={tab:'steps',filter:'all',open:b.dataset.go};render();const el=$('task-'+b.dataset.go);if(el)el.scrollIntoView({block:'center',behavior:'smooth'});return}
+ if(b.dataset.f){view.filter=b.dataset.f;render();return}
+ if(b.dataset.o){view.open=view.open===b.dataset.o?null:b.dataset.o;render();return}
+ if(b.id&&b.id.startsWith('tab-')){view.tab=b.id.slice(4);render()}
+});
+render();
+</script>
+</body>
+</html>
